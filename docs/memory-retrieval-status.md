@@ -147,3 +147,9 @@ Outputs:
 - Go: hybrid-agentic wins on quality threshold, reliability is stable, latency within budget.
 - Conditional: split strategy by task class if quality improves but latency breaches budget.
 - No-go: rollback default to `hybrid` or `embeddings_only` if quality lift is insufficient or stability regresses.
+## Known Issue: Vague Error Messages on Unknown Input
+
+**Bug:** When Spark receives unrecognized commands or ambiguous input, it returns a generic error with no guidance on what went wrong or what to do next.
+**Impact:** Users are left confused with no path to recovery or next steps.
+**Expected:** Error messages should clearly explain what failed and suggest valid commands or actions.
+**Reported by:** @Geh0x1 via Spark Compete bug hunt.
