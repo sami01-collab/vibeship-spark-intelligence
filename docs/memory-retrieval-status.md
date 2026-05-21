@@ -147,3 +147,10 @@ Outputs:
 - Go: hybrid-agentic wins on quality threshold, reliability is stable, latency within budget.
 - Conditional: split strategy by task class if quality improves but latency breaches budget.
 - No-go: rollback default to `hybrid` or `embeddings_only` if quality lift is insufficient or stability regresses.
+## Known Issue: Missing Reset Confirmation Dialog
+
+**Bug:** The reset conversation action executes immediately with no confirmation prompt.
+**Impact:** Users accidentally lose entire chat sessions with no way to recover.
+**Expected:** A confirmation dialog should appear before any destructive reset action.
+**Fix:** Implement a confirmation gate — prompt user with "Are you sure? This cannot be undone." before executing reset.
+**Reported by:** @Geh0x1 via Spark Compete bug hunt.
